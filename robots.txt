@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://auravisualstudio.fr/sitemap.xml

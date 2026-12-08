@@ -1,0 +1,16 @@
+# Force HTTPS et sans www
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://auravisualstudio.fr%{REQUEST_URI} [L,R=301]
+# Anciennes pages Horizons
+RewriteRule ^team/?$ /#equipe [NE,L,R=301]
+RewriteRule ^contact/?$ /#contact [NE,L,R=301]
+# Cache des fichiers statiques
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType image/jpeg "access plus 6 months"
+ExpiresByType image/webp "access plus 6 months"
+</IfModule>
