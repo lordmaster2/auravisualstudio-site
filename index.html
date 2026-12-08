@@ -22,7 +22,7 @@
   <a class="logo" href="index.html" aria-label="Aura Visual Studio — accueil"><img src="assets/logo-nav.png" alt="Aura Visual Studio" width="70" height="60"></a>
   <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <nav class="menu" id="menu">
-    <a href="restaurants.html">Restaurants</a><a href="immobilier.html">Immobilier</a><a href="marques.html">Marques</a><a href="index.html#realisations">Réalisations</a><a href="index.html#offres">Offres</a>
+    <a href="hotels.html">Hôtels & hostels</a><a href="restaurants.html">Restaurants</a><a href="immobilier.html">Immobilier</a><a href="marques.html">Marques</a><a href="index.html#realisations">Réalisations</a><a href="index.html#offres">Offres</a>
     <a class="btn btn-y" href="#contact">Audit gratuit</a>
   </nav>
 </div></header>
@@ -38,9 +38,10 @@
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head reveal"><span class="kicker">Pour qui</span><h2>Trois métiers, trois objectifs clairs.</h2>
+  <div class="head reveal"><span class="kicker">Pour qui</span><h2>Quatre métiers, des objectifs clairs.</h2>
   <p class="lead">Une vidéo n’a de valeur que si elle fait bouger un chiffre. On commence toujours par celui qui compte pour vous.</p></div>
-  <div class="grid g3">
+  <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+    <a class="card niche reveal" href="hotels.html"><span class="tag">Hôtels · hostels</span><h3>Des lits pleins, réservés en direct.</h3><p>Reels de chambres et d’ambiance, soirées filmées, comptes Instagram et TikTok qui donnent envie de réserver chez vous plutôt que sur une plateforme.</p><span class="go">Voir l’offre hôtels →</span></a>
     <a class="card niche reveal" href="restaurants.html"><span class="tag">Restaurants · cafés · bars</span><h3>Des tables pleines en semaine, pas seulement le samedi.</h3><p>Contenu qui donne faim, fiche Google qui ressort, publicité de quartier qui ramène du monde.</p><span class="go">Voir l’offre restaurants →</span></a>
     <a class="card niche reveal" href="immobilier.html"><span class="tag">Agences immobilières · architectes</span><h3>Plus de mandats, des biens qui partent plus vite.</h3><p>Visites vidéo, présence de l’agent à l’écran et campagnes qui génèrent des contacts vendeurs.</p><span class="go">Voir l’offre immobilier →</span></a>
     <a class="card niche reveal" href="marques.html"><span class="tag">Marques · e-commerces locaux</span><h3>Des publicités qui vendent, testées et améliorées chaque semaine.</h3><p>Créatifs vidéo en série, campagnes Meta suivies au coût par vente, site qui convertit.</p><span class="go">Voir l’offre marques →</span></a>
@@ -78,7 +79,7 @@
 </div></section>
 
 <section class="band alt" id="realisations"><div class="wrap">
-  <div class="head reveal"><span class="kicker">Réalisations</span><h2>Ce que nous savons filmer.</h2><p class="lead">Événementiel, institutionnel, produit, contenu réseaux : la même exigence d’image, au service de votre objectif.</p></div>
+  <div class="head reveal"><span class="kicker">Réalisations</span><h2>Ce que nous savons filmer.</h2><p class="lead">Événementiel, institutionnel, produit, contenu réseaux : la même exigence d’image, au service de votre objectif. Nos films d’hôtels sont sur <a href="hotels.html" style="color:var(--y)">la page hôtels &amp; hostels</a>.</p></div>
   <div class="vids"><article class="vid reveal">
   <button class="screen" data-src="vimeo" data-id="1083973202" aria-label="Lire la vidéo : Evera — FI Europe 2022">
     <img src="https://vumbnail.com/1083973202.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span>
@@ -152,7 +153,7 @@
     <label>Entreprise<input name="entreprise" autocomplete="organization"></label></div>
     <div class="row2"><label>E-mail *<input name="email" type="email" autocomplete="email" required></label>
     <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label></div>
-    <div class="row2"><label>Secteur<select name="secteur"><option>Restaurant / café / bar</option><option>Agence immobilière / architecte</option><option>Marque / e-commerce</option><option>Autre</option></select></label>
+    <div class="row2"><label>Secteur<select name="secteur"><option>Hôtel / hostel</option><option>Restaurant / café / bar</option><option>Agence immobilière / architecte</option><option>Marque / e-commerce</option><option>Autre</option></select></label>
     <label>Objectif principal<select name="objectif"><option>Plus de clients / réservations</option><option>Plus de contacts / mandats</option><option>Plus de ventes en ligne</option><option>Image de marque</option><option>Nouveau site</option></select></label></div>
     <label>Votre Instagram ou site<input name="lien" placeholder="@votrecompte ou votresite.fr"></label>
     <label>Message<textarea name="message" placeholder="Où en êtes-vous aujourd’hui ? Qu’est-ce qui ne marche pas ?"></textarea></label>

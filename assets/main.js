@@ -79,6 +79,16 @@
     });
   }
 
+  // Vidéos verticales : lecture au toucher, pause au second toucher
+  document.querySelectorAll('.vid.vert .screen').forEach(box => {
+    const v = box.querySelector('video');
+    if (!v || v.autoplay) return;
+    box.addEventListener('click', () => {
+      if (v.paused) { document.querySelectorAll('.vid.vert video').forEach(o => { if (o !== v && !o.autoplay) { o.pause(); o.parentElement.classList.remove('playing'); } }); v.play(); box.classList.add('playing'); }
+      else { v.pause(); box.classList.remove('playing'); }
+    });
+  });
+
   const y = document.querySelector('[data-year]');
   if (y) y.textContent = new Date().getFullYear();
 }

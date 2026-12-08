@@ -145,3 +145,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* VERTICAL VIDEOS */
+.verts{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.vid.vert .screen{aspect-ratio:9/16;cursor:pointer}
+.vid.vert video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vid.vert .screen.playing .play{display:none}
+.hotel-hero{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:end}
+.hero-reel{max-width:340px;justify-self:end;width:100%}
+.hero-reel .screen{cursor:default}
+@media(max-width:860px){.hotel-hero{grid-template-columns:1fr}.hero-reel{justify-self:start;max-width:300px}}
