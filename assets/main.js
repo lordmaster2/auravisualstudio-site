@@ -52,29 +52,45 @@
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
 
-  // Formulaire : prépare un e-mail ou un message WhatsApp (pas de serveur nécessaire)
+  // Formulaire : envoi direct vers la boîte (envoi.php), repli mailto si le serveur ne répond pas
   const form = document.querySelector('#audit-form');
   if (form) {
     const msg = form.querySelector('.formmsg');
+    const btn = form.querySelector('button[type=submit]');
+    const t = form.querySelector('input[name=t]'); if (t) t.value = Date.now();
     const build = () => {
       const d = new FormData(form);
       const get = k => (d.get(k) || '').toString().trim();
       return {
-        ok: get('nom') && get('email'),
+        ok: get('nom') && /.+@.+\..+/.test(get('email')),
         subject: `Demande d'audit — ${get('entreprise') || get('nom')}`,
         body: `Nom : ${get('nom')}\nEntreprise : ${get('entreprise')}\nE-mail : ${get('email')}\nTéléphone : ${get('tel')}\nSecteur : ${get('secteur')}\nObjectif : ${get('objectif')}\nInstagram / site : ${get('lien')}\n\n${get('message')}`
       };
     };
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const m = build();
-      if (!m.ok) { msg.textContent = 'Merci d’indiquer au moins votre nom et votre e-mail.'; return; }
+    const fallback = m => {
       location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
       msg.textContent = 'Votre messagerie s’ouvre avec la demande pré-remplie. Rien ne s’ouvre ? Écrivez-nous à ' + form.dataset.to + ' ou passez par WhatsApp.';
+    };
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const m = build();
+      if (!m.ok) { msg.textContent = 'Merci d’indiquer au moins votre nom et un e-mail valide.'; return; }
+      btn.disabled = true; msg.textContent = 'Envoi en cours…';
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        const res = await r.json().catch(() => ({}));
+        if (r.ok && res.ok) {
+          form.reset(); if (t) t.value = Date.now();
+          msg.textContent = 'Merci ! Votre demande est bien partie. On vous répond sous 24 h (jours ouvrés).';
+          form.classList.add('sent');
+        } else if (res.error) { msg.textContent = res.error; }
+        else { fallback(m); }
+      } catch (err) { fallback(m); }
+      btn.disabled = false;
     });
     form.querySelector('[data-wa]')?.addEventListener('click', () => {
       const m = build();
-      if (!m.ok) { msg.textContent = 'Merci d’indiquer au moins votre nom et votre e-mail.'; return; }
+      if (!m.ok) { msg.textContent = 'Merci d’indiquer au moins votre nom et un e-mail valide.'; return; }
       location.href = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(m.subject + '\n\n' + m.body)}`;
     });
   }
