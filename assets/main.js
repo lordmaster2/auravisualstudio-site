@@ -11,7 +11,7 @@
   }
 
   // Vidéos : on charge le lecteur seulement au clic (site plus rapide)
-  document.querySelectorAll('.vid .screen').forEach(btn => {
+  document.querySelectorAll('.vid .screen[data-src]').forEach(btn => {
     btn.addEventListener('click', () => {
       const { src, id } = btn.dataset;
       const url = src === 'vimeo'
