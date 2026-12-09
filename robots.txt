@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /apercu/
 Sitemap: https://auravisualstudio.fr/sitemap.xml
